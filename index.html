@@ -1,23 +1,27 @@
-Лилии
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Букет лилий</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Лилии</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0714;
+      --bg-top: #1c1030;
+      --bg-bottom: #0b0714;
       --fg: #fff4fa;
       --accent: #ff7eb6;
+      --accent-soft: #ffc2dc;
+      --stem: #49b68c;
       --glow: rgba(255, 126, 182, 0.55);
-      --panel: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.16);
+      --panel: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.18);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       margin: 0;
@@ -25,10 +29,9 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #1c1030 0%, var(--bg) 72%);
+      background: radial-gradient(circle at 50% 28%, var(--bg-top) 0%, var(--bg-bottom) 74%);
       color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
     }
 
     .app {
@@ -40,51 +43,129 @@
       justify-content: space-between;
       align-items: center;
       padding:
-        max(16px, env(safe-area-inset-top))
+        calc(env(safe-area-inset-top) + 14px)
         16px
-        max(18px, env(safe-area-inset-bottom));
+        calc(env(safe-area-inset-bottom) + 18px);
+      transition: background 0.35s ease;
     }
 
     .header {
       text-align: center;
-      z-index: 2;
       max-width: 520px;
+      z-index: 2;
+      transition: opacity 0.25s ease;
     }
 
     .title {
       margin: 0;
-      font-size: clamp(20px, 5vw, 30px);
+      font-size: clamp(22px, 5.5vw, 32px);
       font-weight: 700;
-      text-shadow: 0 0 18px var(--glow);
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 20px var(--glow);
+      outline: none;
     }
 
     .subtitle {
       margin: 6px 0 0;
       font-size: clamp(13px, 3.6vw, 16px);
       opacity: 0.9;
+      outline: none;
     }
 
     .stage {
       position: relative;
       flex: 1;
       width: 100%;
+      max-width: 520px;
       display: grid;
       place-items: center;
       perspective: 900px;
-      user-select: none;
       touch-action: none;
+      user-select: none;
     }
 
-    pre#art {
-      margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(9px, 2.2vw, 15px);
-      line-height: 1.08;
-      color: var(--accent);
-      text-shadow: 0 0 14px var(--glow);
+    svg#bouquet {
+      width: min(92vw, 420px);
+      height: auto;
+      max-height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 22px var(--glow));
       transform-style: preserve-3d;
-      transition: transform 0.12s ease-out, color 0.3s ease;
-      white-space: pre;
+      transition: transform 0.14s ease-out;
+    }
+
+    .sway-group {
+      transform-origin: 200px 390px;
+      animation: sway 4.6s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    .bloom {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .scattered .bloom-left {
+      transform: translate(-64px, -42px) rotate(-26deg) scale(0.92);
+    }
+
+    .scattered .bloom-right {
+      transform: translate(64px, -46px) rotate(26deg) scale(0.92);
+    }
+
+    .scattered .bloom-top {
+      transform: translate(0px, -74px) rotate(10deg) scale(0.95);
+    }
+
+    .scattered .bloom-low-left {
+      transform: translate(-78px, 16px) rotate(-38deg) scale(0.86);
+    }
+
+    .scattered .bloom-low-right {
+      transform: translate(78px, 14px) rotate(36deg) scale(0.86);
+    }
+
+    .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .scattered .sparkle {
+      transform: scale(1.45);
+      opacity: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .petal-main {
+      fill: var(--accent);
+      transition: fill 0.35s ease;
+    }
+
+    .petal-soft {
+      fill: var(--accent-soft);
+      transition: fill 0.35s ease;
+    }
+
+    .stem-line {
+      stroke: var(--stem);
+      stroke-width: 6;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .leaf-shape {
+      fill: var(--stem);
+      opacity: 0.9;
     }
 
     .controls {
@@ -92,23 +173,33 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      z-index: 2;
       max-width: 560px;
+      z-index: 2;
+      transition: opacity 0.25s ease;
     }
 
     button {
+      appearance: none;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--fg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 999px;
       padding: 9px 14px;
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
+    }
+
+    button.active {
+      border-color: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .zen .header,
@@ -119,10 +210,9 @@
 
     .zen-toggle {
       position: fixed;
-      top: max(12px, env(safe-area-inset-top));
+      top: calc(env(safe-area-inset-top) + 12px);
       right: 12px;
       z-index: 10;
-      opacity: 0.85;
     }
   </style>
 </head>
@@ -131,16 +221,108 @@
     <button class="zen-toggle" id="zenBtn" type="button">Дзен</button>
 
     <div class="header">
-      <h1 class="title" id="titleEl" contenteditable="true">С праздником!</h1>
-      <p class="subtitle" id="subtitleEl" contenteditable="true">Пусть каждый день будет светлым и тёплым</p>
+      <h1 class="title" id="titleEl" contenteditable="true" spellcheck="false">С праздником!</h1>
+      <p class="subtitle" id="subtitleEl" contenteditable="true" spellcheck="false">Пусть каждый день будет светлым и тёплым</p>
     </div>
 
     <div class="stage" id="stage">
-      <pre id="art"></pre>
+      <svg id="bouquet" viewBox="0 0 400 430" role="img" aria-label="Букет лилий">
+        <defs>
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff7c2" />
+            <stop offset="65%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#ff9f1c" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g class="sway-group" id="swayGroup">
+          <!-- Стебли и листья -->
+          <path class="stem-line" d="M200 392 Q196 300 112 182" />
+          <path class="stem-line" d="M200 392 Q204 295 288 184" />
+          <path class="stem-line" d="M200 392 Q200 265 200 112" />
+          <path class="stem-line" d="M200 392 Q165 320 88 262" />
+          <path class="stem-line" d="M200 392 Q235 320 312 260" />
+
+          <path class="leaf-shape" d="M188 334 Q122 318 92 356 Q142 365 188 334 Z" />
+          <path class="leaf-shape" d="M212 334 Q278 318 308 356 Q258 365 212 334 Z" />
+          <path class="leaf-shape" d="M196 292 Q148 258 122 286 Q158 304 196 292 Z" />
+          <path class="leaf-shape" d="M204 292 Q252 258 278 286 Q242 304 204 292 Z" />
+
+          <!-- Лента -->
+          <path d="M174 358 Q200 374 226 358 L232 374 Q200 388 168 374 Z" fill="var(--accent)" opacity="0.9" />
+          <path d="M192 372 L176 408 L190 403 L200 378 Z" fill="var(--accent-soft)" />
+          <path d="M208 372 L224 408 L210 403 L200 378 Z" fill="var(--accent-soft)" />
+
+          <!-- Бутон: левый нижний -->
+          <g class="bloom bloom-low-left" transform="translate(88 256) rotate(-28)">
+            <ellipse class="petal-main" cx="0" cy="-18" rx="13" ry="26" />
+            <ellipse class="petal-soft" cx="-14" cy="-6" rx="11" ry="22" transform="rotate(-35 -14 -6)" />
+            <ellipse class="petal-soft" cx="14" cy="-6" rx="11" ry="22" transform="rotate(35 14 -6)" />
+            <circle cx="0" cy="-6" r="6" fill="url(#centerGlow)" />
+          </g>
+
+          <!-- Бутон: правый нижний -->
+          <g class="bloom bloom-low-right" transform="translate(312 254) rotate(28)">
+            <ellipse class="petal-main" cx="0" cy="-18" rx="13" ry="26" />
+            <ellipse class="petal-soft" cx="-14" cy="-6" rx="11" ry="22" transform="rotate(-35 -14 -6)" />
+            <ellipse class="petal-soft" cx="14" cy="-6" rx="11" ry="22" transform="rotate(35 14 -6)" />
+            <circle cx="0" cy="-6" r="6" fill="url(#centerGlow)" />
+          </g>
+
+          <!-- Лилия: левая -->
+          <g class="bloom bloom-left" transform="translate(112 174) rotate(-18)">
+            <path class="petal-soft" d="M0 0 C-26 -14 -56 -2 -62 24 C-34 26 -14 18 0 0 Z" />
+            <path class="petal-soft" d="M0 0 C26 -14 56 -2 62 24 C34 26 14 18 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-22 -28 -26 -62 0 -82 C26 -62 22 -28 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-40 -26 -68 -18 -76 4 C-48 14 -22 10 0 0 Z" />
+            <path class="petal-main" d="M0 0 C40 -26 68 -18 76 4 C48 14 22 10 0 0 Z" />
+            <path d="M0 -4 L-12 -32 M0 -4 L0 -38 M0 -4 L12 -32" stroke="#ffe58f" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="-12" cy="-34" r="3" fill="#ff9f1c" />
+            <circle cx="0" cy="-40" r="3.3" fill="#ff9f1c" />
+            <circle cx="12" cy="-34" r="3" fill="#ff9f1c" />
+            <circle cx="0" cy="0" r="10" fill="url(#centerGlow)" />
+          </g>
+
+          <!-- Лилия: правая -->
+          <g class="bloom bloom-right" transform="translate(288 176) rotate(18)">
+            <path class="petal-soft" d="M0 0 C-26 -14 -56 -2 -62 24 C-34 26 -14 18 0 0 Z" />
+            <path class="petal-soft" d="M0 0 C26 -14 56 -2 62 24 C34 26 14 18 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-22 -28 -26 -62 0 -82 C26 -62 22 -28 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-40 -26 -68 -18 -76 4 C-48 14 -22 10 0 0 Z" />
+            <path class="petal-main" d="M0 0 C40 -26 68 -18 76 4 C48 14 22 10 0 0 Z" />
+            <path d="M0 -4 L-12 -32 M0 -4 L0 -38 M0 -4 L12 -32" stroke="#ffe58f" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="-12" cy="-34" r="3" fill="#ff9f1c" />
+            <circle cx="0" cy="-40" r="3.3" fill="#ff9f1c" />
+            <circle cx="12" cy="-34" r="3" fill="#ff9f1c" />
+            <circle cx="0" cy="0" r="10" fill="url(#centerGlow)" />
+          </g>
+
+          <!-- Лилия: центральная -->
+          <g class="bloom bloom-top" transform="translate(200 112)">
+            <path class="petal-soft" d="M0 0 C-28 -16 -62 -4 -68 24 C-38 28 -16 20 0 0 Z" />
+            <path class="petal-soft" d="M0 0 C28 -16 62 -4 68 24 C38 28 16 20 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-24 -32 -28 -70 0 -92 C28 -70 24 -32 0 0 Z" />
+            <path class="petal-main" d="M0 0 C-46 -28 -76 -18 -84 6 C-52 16 -24 12 0 0 Z" />
+            <path class="petal-main" d="M0 0 C46 -28 76 -18 84 6 C52 16 24 12 0 0 Z" />
+            <path d="M0 -4 L-14 -36 M0 -4 L0 -42 M0 -4 L14 -36" stroke="#ffe58f" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="-14" cy="-38" r="3.4" fill="#ff9f1c" />
+            <circle cx="0" cy="-44" r="3.8" fill="#ff9f1c" />
+            <circle cx="14" cy="-38" r="3.4" fill="#ff9f1c" />
+            <circle cx="0" cy="0" r="12" fill="url(#centerGlow)" />
+          </g>
+
+          <!-- Искры -->
+          <circle class="sparkle" cx="76" cy="112" r="4" fill="#fff4fa" style="animation-delay:0s" />
+          <circle class="sparkle" cx="326" cy="118" r="3.5" fill="#ffe58f" style="animation-delay:0.5s" />
+          <circle class="sparkle" cx="200" cy="14" r="4.5" fill="#fff4fa" style="animation-delay:1s" />
+          <circle class="sparkle" cx="56" cy="212" r="3" fill="#ffd166" style="animation-delay:1.4s" />
+          <circle class="sparkle" cx="348" cy="208" r="3" fill="#ffd166" style="animation-delay:1.9s" />
+        </g>
+      </svg>
     </div>
 
     <div class="controls">
-      <button type="button" data-palette="rose">Роза</button>
+      <button type="button" data-palette="rose" class="active">Роза</button>
       <button type="button" data-palette="gold">Золото</button>
       <button type="button" data-palette="lavender">Лаванда</button>
       <button type="button" id="scatterBtn">Рассыпать / Собрать</button>
@@ -149,143 +331,152 @@
   </div>
 
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor?.('#0b0714');
-      tg.setBackgroundColor?.('#0b0714');
-    }
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          tg.setHeaderColor && tg.setHeaderColor('#0b0714');
+          tg.setBackgroundColor && tg.setBackgroundColor('#0b0714');
+        } catch (_) {}
+      }
 
-    const palettes = {
-      rose:     { accent: '#ff7eb6', glow: 'rgba(255, 126, 182, 0.6)' },
-      gold:     { accent: '#ffd166', glow: 'rgba(255, 209, 102, 0.6)' },
-      lavender: { accent: '#c792ea', glow: 'rgba(199, 146, 234, 0.6)' }
-    };
+      const palettes = {
+        rose: {
+          accent: '#ff7eb6',
+          soft: '#ffc2dc',
+          glow: 'rgba(255, 126, 182, 0.58)',
+          top: '#241133'
+        },
+        gold: {
+          accent: '#ffd166',
+          soft: '#fff0b8',
+          glow: 'rgba(255, 209, 102, 0.58)',
+          top: '#291e10'
+        },
+        lavender: {
+          accent: '#c792ea',
+          soft: '#e8d2ff',
+          glow: 'rgba(199, 146, 234, 0.58)',
+          top: '#1b1236'
+        }
+      };
 
-    const params = new URLSearchParams(location.search);
-    const titleEl = document.getElementById('titleEl');
-    const subtitleEl = document.getElementById('subtitleEl');
-    const artEl = document.getElementById('art');
-    const appEl = document.getElementById('app');
-    const stageEl = document.getElementById('stage');
+      const params = new URLSearchParams(window.location.search);
+      const titleEl = document.getElementById('titleEl');
+      const subtitleEl = document.getElementById('subtitleEl');
+      const appEl = document.getElementById('app');
+      const stageEl = document.getElementById('stage');
+      const bouquetEl = document.getElementById('bouquet');
 
-    if (params.get('title')) titleEl.textContent = params.get('title');
-    if (params.get('text')) subtitleEl.textContent = params.get('text');
+      if (params.get('title')) titleEl.textContent = params.get('title');
+      if (params.get('text')) subtitleEl.textContent = params.get('text');
 
-    const baseLines = [
-      "        _.-''''-._           _.-''''-._        ",
-      "      .'  _    _  '.       .'  _    _  '.      ",
-      "     /   (o)  (o)   \\     /   (o)  (o)   \\     ",
-      "     \\    '----'    /  __  \\    '----'    /     ",
-      "      '.          .'  /  \\  '.          .'      ",
-      "        '-......-'   | () |   '-......-'       ",
-      "            \\  /      \\__/      \\  /           ",
-      "        _.-''  ''-._   ||   _.-''  ''-._       ",
-      "      .'  _  ()  _  '. || .'  _  ()  _  '.     ",
-      "      '.  '----'  .'   ||   '.  '----'  .'     ",
-      "        '-.____.-'     ||     '-.____.-'       ",
-      "            \\  |  /    ||    \\  |  /           ",
-      "             \\ | /     ||     \\ | /            ",
-      "              \\|/      ||      \\|/             ",
-      "               |       ||       |              ",
-      "              /|\\     /||\\     /|\\             ",
-      "             / | \\   / || \\   / | \\            ",
-      "            '  |  ' '  ||  ' '  |  '           ",
-      "               '       ''       '              "
-    ];
+      let scattered = false;
+      let soundOn = false;
+      let audioCtx = null;
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let rotX = 0;
+      let rotY = 0;
 
-    const glyphs = ['✦', '✧', '·', '*', '❀', '✿', '°'];
-    let scattered = false;
-    let rotX = 0;
-    let rotY = 0;
-    let dragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    let audioCtx = null;
-    let soundOn = false;
+      function haptic(style) {
+        try {
+          tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(style || 'light');
+        } catch (_) {}
+      }
 
-    function haptic(type = 'light') {
-      tg?.HapticFeedback?.impactOccurred?.(type);
-    }
+      function playChime() {
+        if (!soundOn) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = audioCtx || new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
 
-    function playChime() {
-      if (!soundOn) return;
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [523.25, 587.33, 659.25, 783.99, 880];
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.72);
-    }
+          const notes = [523.25, 587.33, 659.25, 783.99, 880];
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.68);
+        } catch (_) {}
+      }
 
-    function renderFrame(t) {
-      const sway = Math.sin(t * 0.002) * 3;
-      const lines = baseLines.map((line, r) =>
-        line.split('').map((ch, c) => {
-          if (ch === ' ') return ' ';
-          if (!scattered) return ch;
-          const n = Math.sin(r * 13.7 + c * 7.3 + t * 0.004);
-          return n > 0.35 ? glyphs[(r + c) % glyphs.length] : ' ';
-        }).join('')
-      );
-      artEl.textContent = lines.join('\n');
-      artEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY + sway}deg)`;
-      requestAnimationFrame(renderFrame);
-    }
+      function applyPalette(name) {
+        const p = palettes[name] || palettes.rose;
+        const root = document.documentElement.style;
+        root.setProperty('--accent', p.accent);
+        root.setProperty('--accent-soft', p.soft);
+        root.setProperty('--glow', p.glow);
+        root.setProperty('--bg-top', p.top);
 
-    document.querySelectorAll('[data-palette]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = palettes[btn.dataset.palette];
-        document.documentElement.style.setProperty('--accent', p.accent);
-        document.documentElement.style.setProperty('--glow', p.glow);
-        haptic('light');
+        document.querySelectorAll('[data-palette]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.palette === name);
+        });
+      }
+
+      document.querySelectorAll('[data-palette]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPalette(btn.dataset.palette);
+          haptic('light');
+          playChime();
+        });
+      });
+
+      document.getElementById('scatterBtn').addEventListener('click', () => {
+        scattered = !scattered;
+        bouquetEl.classList.toggle('scattered', scattered);
+        haptic('medium');
         playChime();
       });
-    });
 
-    document.getElementById('scatterBtn').addEventListener('click', () => {
-      scattered = !scattered;
-      haptic('medium');
-      playChime();
-    });
+      document.getElementById('soundBtn').addEventListener('click', (e) => {
+        soundOn = !soundOn;
+        e.currentTarget.textContent = soundOn ? 'Звук: вкл' : 'Звук';
+        e.currentTarget.classList.toggle('active', soundOn);
+        if (soundOn) playChime();
+      });
 
-    document.getElementById('soundBtn').addEventListener('click', (e) => {
-      soundOn = !soundOn;
-      e.currentTarget.textContent = soundOn ? 'Звук: вкл' : 'Звук';
-      if (soundOn) playChime();
-    });
+      document.getElementById('zenBtn').addEventListener('click', () => {
+        appEl.classList.toggle('zen');
+        haptic('light');
+      });
 
-    document.getElementById('zenBtn').addEventListener('click', () => {
-      appEl.classList.toggle('zen');
-      haptic('light');
-    });
+      stageEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
 
-    stageEl.addEventListener('pointerdown', (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.25;
+        rotX -= (e.clientY - lastY) * 0.25;
+        rotY = Math.max(-28, Math.min(28, rotY));
+        rotX = Math.max(-22, Math.min(22, rotX));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        bouquetEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
 
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      rotY += (e.clientX - lastX) * 0.35;
-      rotX -= (e.clientY - lastY) * 0.35;
-      rotX = Math.max(-35, Math.min(35, rotX));
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
+      function stopDrag() {
+        if (!dragging) return;
+        dragging = false;
+        rotX = 0;
+        rotY = 0;
+        bouquetEl.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      }
 
-    window.addEventListener('pointerup', () => {
-      dragging = false;
-    });
-
-    requestAnimationFrame(renderFrame);
+      window.addEventListener('pointerup', stopDrag);
+      window.addEventListener('pointercancel', stopDrag);
+    })();
   </script>
 </body>
 </html>
